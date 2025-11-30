@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI多模态助力"三师课堂"创新实践</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>  
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #4a6bff;
+            --secondary: #6c63ff;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            border: 15px solid var(--primary);
+            min-height: 100vh;
+            font-size: 1.1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* 英雄区域样式 */
+        .hero {
+            background: linear-gradient(rgba(74, 107, 255, 0.85), rgba(108, 99, 255, 0.85)), url('https://images.unsplash.com/photo-1580894894513-541e068a3e2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .contact-info h2 {
+            margin-bottom: 0.8rem;
+            font-size: 1.8rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* 三师课堂介绍区域 */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        
+        .white-section {
+            background-color: white;
+            position: relative;
+            border: 15px solid transparent;
+            border-radius: 15px;
+            margin: 2rem auto;
+            max-width: 1200px;
+            box-shadow: 0 0 30px rgba(74, 107, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .white-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 15px solid transparent;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            padding: 15px;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+        
+        .section-title p {
+            color: #6c757d;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .three-teachers {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .teacher-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .teacher-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .teacher-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.8rem;
+            box-shadow: 0 8px 20px rgba(74, 107, 255, 0.3);
+        }
+        
+        .teacher-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .teacher-card p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        /* AI多模态技术展示 */
+        .ai-features {
+            background-color: var(--light);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-img {
+            height: 200px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+        }
+        
+        .feature-content {
+            padding: 1.8rem;
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .feature-content p {
+            color: #6c757d;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        
+        .ai-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tool-tag {
+            background: #f0f4ff;
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        /* 三师协同模式 */
+        .eco-classroom {
+            background-color: var(--light);
+            padding-bottom: 2rem;
+        }
+        
+        .eco-process {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 100%;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .process-step:hover {
+            transform: translateX(5px);
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(74, 107, 255, 0.3);
+        }
+        
+        .step-content {
+            flex: 1;
+            padding: 0 2rem;
+            text-align: left;
+        }
+        
+        .step-content h3 {
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .step-content p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .step-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .step-tool-tag {
+            background: #f0f4ff;
+            color: var(--primary);
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .step-tool-tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 107, 255, 0.3);
+        }
+        
+        .tool-icon-small {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        /* 案例呈现展示 - 修改为直接链接 */
+        .case-presentation {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        
+        .case-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        /* 多模态教学系统样式 */
+        .system-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 10px auto;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(74, 107, 255, 0.35);
+            transition: all 0.3s ease;
+        }
+        
+        .system-header {
+            background: rgba(74, 107, 255, 0.1);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(74, 107, 255, 0.25);
+        }
+        
+        .system-header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .back-btn {
+            background: rgba(74, 107, 255, 0.25);
+            color: var(--dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .back-btn:hover {
+            background: rgba(74, 107, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .back-btn i {
+            margin-right: 5px;
+        }
+        
+        .system-content {
+            display: flex;
+            flex-direction: column;
+            height: calc(140vh - 150px);
+            padding: 15px;
+        }
+        
+        .system-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(74, 107, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid rgba(74, 107, 255, 0.25);
+            margin-bottom: 15px;
+        }
+        
+        .module-btn {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            background: rgba(74, 107, 255, 0.1);
+            border: 1px solid rgba(74, 107, 255, 0.25);
+            border-radius: 10px;
+            color: var(--dark);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .module-btn:hover {
+            background: rgba(74, 107, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(74, 107, 255, 0.2);
+        }
+        
+        .module-btn.active {
+            background: linear-gradient(90deg, rgba(74, 107, 255, 0.25), transparent);
+            border-left: 3px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .module-btn i {
+            margin-right: 10px;
+            font-size: 20px;
+            min-width: 24px;
+            text-align: center;
+        }
+        
+        .system-display {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            border: 1px solid rgba(74, 107, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+        }
+        
+        .module-content {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .module-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .iframe-container {
+            height: 100%;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f8f9fa;
+            border: 1px solid rgba(74, 107, 255, 0.25);
+        }
+        
+        .module-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .module-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--primary);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .module-placeholder i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+        
+        .module-placeholder h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .module-placeholder p {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 400px;
+            opacity: 0.8;
+        }
+        
+        /* 底部区域 */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 1rem;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes borderGlow {
+            0% {
+                box-shadow: 0 0 10px rgba(74, 107, 255, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(74, 107, 255, 0.8);
+            }
+        }
+        
+        /* 气泡效果 */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(74, 107, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        /* 智能体选择器样式 */
+        .agent-selector {
+            margin-bottom: 1rem;
+        }
+        
+        .agent-selector h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .agent-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .agent-option {
+            padding: 0.5rem 1rem;
+            background: #f0f4ff;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .agent-option:hover {
+            background: rgba(74, 107, 255, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .agent-option.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+                white-space: normal;
+            }
+            
+            .teacher-card {
+                min-width: 100%;
+            }
+            
+            .process-step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-content {
+                padding: 1rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero {
+                padding: 5rem 0;
+            }
+            
+            .white-section {
+                margin: 1rem auto;
+            }
+            
+            .step-tools {
+                justify-content: center;
+                margin-top: 1rem;
+            }
+            
+            .system-content {
+                height: 70vh;
+            }
+            
+            .module-btn {
+                min-width: 120px;
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            .module-btn i {
+                font-size: 18px;
+                margin-right: 8px;
+            }
+            
+            .system-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .back-btn {
+                align-self: flex-end;
+            }
+            
+            body {
+                border: 8px solid var(--primary);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    AI三师课堂 数字化极简应用助力乡村教育发展
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#introduction">三师课堂</a></li>
+                    <li><a href="#ai-features">AI多模态</a></li>
+                    <li><a href="#eco-classroom">S-A-T三师协同模式</a></li>
+                    <li><a href="#case-presentation">案例呈现</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <!-- 气泡效果 -->
+        <div id="hero-bubbles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>多模态技术助力"三师课堂"创新实践</h1>
+                <div class="contact-info">
+                    <h2>湖南省永州市周建军小学数学名师工作室</h2>
+                    <p>首席名师 周建军（广东深圳）</p>
+                    <p>联系电话：13327263216</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 三师课堂介绍 -->
+    <section class="section" id="introduction">
+        <div class="container">
+            <div class="white-section">
+                <!-- 气泡效果 -->
+                <div id="intro-bubbles"></div>
+                <div style="padding: 3rem 2rem;">
+                    <div class="section-title">
+                        <h2>什么是"三师课堂"？</h2>
+                        <p>融合主讲教师、AI助教和学生小先生的创新教学模式，实现个性化、精准化教学</p>
+                    </div>
+                    <div class="three-teachers">
+                        <div class="teacher-card">
+                            <div class="teacher-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3>主讲教师</h3>
+                            <p>负责课堂教学组织、知识讲解和课堂互动，引导学生深度学习，转向情感引导与思维激发</p>
+                        </div>
+                        <div class="teacher-card">
+                            <div class="teacher-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>AI智能师</h3>
+                            <p>基于多模态AI技术，提供个性化学习支持、实时反馈、数据分析和标准化知识传递</p>
+                        </div>
+                        <div class="teacher-card">
+                            <div class="teacher-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3>学生小先生</h3>
+                            <p>学生担任"小先生"，将自己的理解讲给学习伙伴听，激发学习内驱力、主动力、合作力和创造力</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI多模态技术展示 -->
+    <section class="section ai-features" id="ai-features">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI多模态技术应用</h2>
+                <p>融合视觉、语音、文本等多种模态，实现全方位教学支持</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-img" style="background-color: #4a6bff;">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>视觉分析</h3>
+                        <p>通过摄像头实时分析师生课堂表现情况，评估学生学习状态，实现课堂行为智能监测与分析</p>
+                        <div class="ai-tools">
+                            <span class="tool-tag">纳米AI知识库</span>
+                            <span class="tool-tag">希沃AI</span>
+                            <span class="tool-tag">豆包</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-color: #6c63ff;">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>语音识别与情感分析</h3>
+                        <p>识别学生语音内容，分析语调变化，判断学习情绪状态，提供个性化语音反馈</p>
+                        <div class="ai-tools">
+                            <span class="tool-tag">豆包</span>
+                            <span class="tool-tag">智能体</span>
+                            <span class="tool-tag">ima</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img" style="background-color: #ff6b6b;">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>文本理解与生成</h3>
+                        <p>分析学生作业和回答，提供个性化反馈和学习建议，自动生成教学资源和评估报告</p>
+                        <div class="ai-tools">
+                            <span class="tool-tag">Kimi</span>
+                            <span class="tool-tag">DeepSeek</span>
+                            <span class="tool-tag">豆包</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 三师协同模式 -->
+    <section class="section eco-classroom" id="eco-classroom">
+        <div class="container">
+            <div class="section-title">
+                <h2>S-A-T三师协同模式</h2>
+                <p>学生(Student)-人工智能(AI)-教师(Teacher)共构智能课堂，实现教学流程重构</p>
+            </div>
+            
+            <div class="eco-process">
+                <!-- 激发 -->
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>激发 (Stimulate)</h3>
+                        <p>教师设计引导性问题，激发学生思考和探究欲望，AI提供情境化学习资源</p>
+                    </div>
+                    <div class="step-tools">
+                        <a href="https://metaso.cn/" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            秘塔AI搜索
+                        </a>
+                        <a href="https://www.seewo.com/" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            希沃AI
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 分析 -->
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>分析 (Analyze)</h3>
+                        <p>AI分析学生问题，提供多角度解析，教师引导学生进行深度思考</p>
+                    </div>
+                    <div class="step-tools">
+                        <a href="https://www.deepseek.com/" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            DeepSeek
+                        </a>
+                      <a href="https://www.wjx.cn/" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-poll"></i>
+                            </div>
+                            问卷星
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 思辨 -->
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>思辨 (Thought-provoking)</h3>
+                        <p>学生小组讨论，互相补充，小先生上台发言或提问，培养批判性思维</p>
+                    </div>
+                    <div class="step-tools">
+                        <a href="https://metaso.cn/study" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            塔子老师
+                         <a href="https://www.doubao.com/" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            AI小慧
+                           <a href="#" id="selected-agent-link" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            智能体</a>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 多元评价 -->
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>多元评价</h3>
+                        <p>通过多模态数据采集、智能分析和实时反馈，构建教学评一体化闭环，实现精准教学和个性化学习</p>
+                    </div>
+                    <div class="step-tools">
+                        <!-- 智能体链接选择器 -->
+                        <div class="agent-selector">
+                            <h4>选择智能体：</h4>
+                            <div class="agent-options">
+                                <div class="agent-option" data-link="https://www.coze.cn/store/robot/7307286544358768640">数学辅导智能体</div>
+                                <div class="agent-option" data-link="https://www.coze.cn/store/robot/7307286544358768641">作业批改智能体</div>
+                                <div class="agent-option" data-link="https://www.coze.cn/store/robot/7307286544358768642">学习分析智能体</div>
+                            </div>
+                        </div>
+                        <a href="https://ima.qq.com/download/?webFrom=10000238&channel=10000238&qhclickid=fd163b186c0854bc" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-comment-dots"></i>
+                            </div>
+                            ima
+                        </a>
+                       <a href="https://www.doubao.com/" target="_blank" class="step-tool-tag">
+                            <div class="tool-icon-small">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            豆包
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案例呈现  -->
+    <section class="section" id="case-presentation" style="padding-top: 1rem; padding-bottom: 2rem;">
+        <!-- 气泡效果 -->
+        <div id="case-bubbles"></div>
+        <div style="padding: 1rem 2rem;">
+        <!-- 多模态教学系统开始 -->
+<div class="system-container">
+    <div class="system-header">
+        <div class="system-header-title">
+            <i class="fas fa-laptop-code"></i>
+            <span>多模态教学系统</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;以六年级下册小学数学《平面图形的面积计算》为例
+        </div>
+        <button class="back-btn" id="back-to-main">
+            <i class="fas fa-arrow-left"></i>
+            返回主菜单
+        </button>
+    </div>
+    <div class="system-content">
+        <div class="system-nav">
+            <button class="module-btn active" data-module="attendance">
+                <i class="fas fa-user-check"></i>
+                <span>点名系统</span>
+            </button>
+            <button class="module-btn" data-module="teach">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>课堂新授</span>
+            </button>
+            <button class="module-btn" data-module="shuangshi">
+                <i class="fas fa-users"></i>
+                <span>双师课堂</span>
+            </button>
+            <button class="module-btn" data-module="interactive">
+                <i class="fas fa-tasks"></i>
+                <span>互动练习</span>
+            </button>
+            <button class="module-btn" data-module="human-machine">
+                <i class="fas fa-robot"></i>
+                <span>小先生和AI智能师互动</span>
+            </button>
+            <!-- 新增作业评价按钮 -->
+            <button class="module-btn" data-module="homework">
+                <i class="fas fa-check-circle"></i>
+                <span>教学评价</span>
+            </button>
+        </div>
+        <div class="system-display">
+            <div class="module-content active" id="attendance-content">
+                <div class="iframe-container">
+                    <iframe class="module-iframe" src="点名系统/index.html" title="点名系统"></iframe>
+                </div>
+            </div>
+            
+            <div class="module-content" id="teach-content">
+                <div class="iframe-container">
+                    <iframe class="module-iframe" src="https://kdocs.cn/l/cr7DAJpFdTSO" title="课堂新授"></iframe>
+                </div>
+            </div>
+            
+            <div class="module-content" id="shuangshi-content">
+                <div class="iframe-container">
+                    <iframe class="module-iframe" src="https://basic.smartedu.cn/syncClassroom/classActivity?activityId=8f1df873-05c6-aa64-a8f0-7ff247039196&chapterId=d622bc4b-b06d-3899-ad35-ec96523dd27f&teachingmaterialId=b7084be4-6fec-4073-86bc-9a2eafed88e0&fromPrepare=1&classHourId=lesson_1" title="双师课堂"></iframe>
+                </div>
+            </div>
+            
+            <div class="module-content" id="interactive-content">
+                <div class="iframe-container">
+                    <iframe class="module-iframe" src="互动练习/index.html" title="互动练习"></iframe>
+                </div>
+            </div>
+            
+            <div class="module-content" id="human-machine-content">
+                <div class="iframe-container">
+                    <iframe  class="module-iframe"   src="https://www.coze.cn/store/agent/7566808011206213647?bot_id=true"  title="小先生和AI智能师互动"
+                       allow="microphone; camera"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- 新增作业评价内容 -->
+            <div class="module-content" id="homework-content">
+                <div class="iframe-container">
+                    <iframe class="module-iframe" src="https://ima.qq.com/download/?webFrom=10000238&channel=10000238&qhclickid=fd163b186c0854bc" title="教学评价"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 多模态教学系统结束 -->
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AI三师课堂</h3>
+                    <p>融合人工智能与教育创新，构建未来教育新模式，实现个性化、精准化教学。</p>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#introduction">三师课堂</a></li>
+                        <li><a href="#ai-features">AI多模态</a></li>
+                        <li><a href="#eco-classroom">S-A-T三师协同模式</a></li>
+                        <li><a href="#case-presentation">案例呈现</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-user"></i> 首席名师：周建军（广东深圳）</li>
+                        <li><i class="fas fa-phone"></i> 13327263216</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 湖南省永州市周建军小学数学名师工作室</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 多模态技术助力"三师课堂"创新实践探索. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 简单的交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // 卡片动画效果
+            const cards = document.querySelectorAll('.teacher-card, .feature-card, .tool-card');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                observer.observe(card);
+            });
+            
+            // 创建气泡效果
+            function createBubbles(containerId, count) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                
+                for (let i = 0; i < count; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.classList.add('bubble');
+                    
+                    // 随机大小
+                    const size = Math.random() * 40 + 10;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    
+                    // 随机位置
+                    bubble.style.left = `${Math.random() * 100}%`;
+                    
+                    // 随机动画延迟
+                    bubble.style.animationDelay = `${Math.random() * 15}s`;
+                    
+                    // 随机透明度
+                    bubble.style.opacity = Math.random() * 0.3 + 0.1;
+                    
+                    container.appendChild(bubble);
+                }
+            }
+            
+            // 为不同区域创建气泡
+            createBubbles('hero-bubbles', 15);
+            createBubbles('intro-bubbles', 10);
+            createBubbles('case-bubbles', 10);
+            
+            // 智能体链接选择功能
+            const agentOptions = document.querySelectorAll('.agent-option');
+            const selectedAgentLink = document.getElementById('selected-agent-link');
+            
+            // 默认选择第一个智能体
+            if (agentOptions.length > 0) {
+                agentOptions[0].classList.add('active');
+                selectedAgentLink.href = agentOptions[0].dataset.link;
+            }
+            
+            agentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除所有选项的active类
+                    agentOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // 为当前选项添加active类
+                    this.classList.add('active');
+                    
+                    // 更新智能体链接
+                    selectedAgentLink.href = this.dataset.link;
+                });
+            });
+            
+            // 多模态教学系统模块切换功能 - 改进版本
+            function setupMultiModalSystem() {
+                const moduleBtns = document.querySelectorAll('.module-btn');
+                const moduleContents = document.querySelectorAll('.module-content');
+                
+                console.log('初始化多模态教学系统');
+                console.log('找到模块按钮:', moduleBtns.length);
+                console.log('找到模块内容:', moduleContents.length);
+                
+                moduleBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        console.log('点击了按钮:', this.getAttribute('data-module'));
+                        
+                        // 更新活动按钮
+                        moduleBtns.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // 显示对应内容区域
+                        const targetModule = this.getAttribute('data-module');
+                        console.log('目标模块:', targetModule);
+                        
+                        moduleContents.forEach(content => {
+                            content.classList.remove('active');
+                            if (content.id === `${targetModule}-content`) {
+                                content.classList.add('active');
+                                console.log('显示内容:', content.id);
+                                
+                                // 重新加载iframe以确保内容刷新
+                                const iframe = content.querySelector('.module-iframe');
+                                if (iframe) {
+                                    const currentSrc = iframe.src;
+                                    iframe.src = '';
+                                    setTimeout(() => {
+                                        iframe.src = currentSrc;
+                                        iframe.style.height = "100%";
+                                        iframe.style.width = "100%";
+                                        console.log('重新加载iframe:', currentSrc);
+                                    }, 100);
+                                }
+                            }
+                        });
+                    });
+                });
+                
+                // 确保默认显示第一个模块
+                if (moduleBtns.length > 0) {
+                    const firstBtn = moduleBtns[0];
+                    const firstModule = firstBtn.getAttribute('data-module');
+                    const firstContent = document.getElementById(`${firstModule}-content`);
+                    
+                    if (firstContent) {
+                        firstContent.classList.add('active');
+                        console.log('默认显示:', firstContent.id);
+                    }
+                }
+            }
+            
+            // 返回按钮功能
+            function setupBackButton() {
+                const backBtn = document.getElementById('back-to-main');
+                if (backBtn) {
+                    backBtn.addEventListener('click', function() {
+                        // 重置到第一个模块
+                        const moduleBtns = document.querySelectorAll('.module-btn');
+                        const moduleContents = document.querySelectorAll('.module-content');
+                        
+                        moduleBtns.forEach(btn => btn.classList.remove('active'));
+                        moduleContents.forEach(content => content.classList.remove('active'));
+                        
+                        if (moduleBtns.length > 0) {
+                            moduleBtns[0].classList.add('active');
+                            const firstModule = moduleBtns[0].getAttribute('data-module');
+                            const firstContent = document.getElementById(`${firstModule}-content`);
+                            if (firstContent) {
+                                firstContent.classList.add('active');
+                            }
+                        }
+                        
+                        alert('已返回主菜单，所有模块已重置');
+                    });
+                }
+            }
+            
+            // 初始化多模态教学系统
+            setupMultiModalSystem();
+            // 初始化返回按钮功能
+            setupBackButton();
+        });
+    </script>
+</body>
+</html>
